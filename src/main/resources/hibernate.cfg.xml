@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database Connection -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/course_registration_db?createDatabaseIfNotExist=true&amp;useSSL=false&amp;serverTimezone=UTC
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">root</property>
+
+        <!-- Dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Schema auto-creation -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Logging -->
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Connection Pool -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- Entity Mappings -->
+        <mapping class="com.crs.model.User"/>
+        <mapping class="com.crs.model.Student"/>
+        <mapping class="com.crs.model.Faculty"/>
+        <mapping class="com.crs.model.Admin"/>
+        <mapping class="com.crs.model.Course"/>
+        <mapping class="com.crs.model.Enrollment"/>
+        <mapping class="com.crs.model.AcademicRecord"/>
+
+    </session-factory>
+</hibernate-configuration>

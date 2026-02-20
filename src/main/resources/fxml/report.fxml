@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.crs.ui.ReportController"
+            style="-fx-padding: 10;">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding: 0 0 10 0;">
+            <Label text="Reporting Tools" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="Enrollment Report"  onAction="#generateEnrollmentReport"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="Vacancy Report"     onAction="#generateVacancyReport"
+                        style="-fx-background-color: #16a085; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="GPA Report"         onAction="#generateGpaReport"
+                        style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Separator orientation="VERTICAL"/>
+                <ComboBox fx:id="courseComboReport" promptText="Select course…" prefWidth="200"/>
+                <Button text="Students in Course" onAction="#generateStudentListReport"
+                        style="-fx-background-color: #d35400; -fx-text-fill: white; -fx-background-radius:4;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TextArea fx:id="reportArea" editable="false" wrapText="true"
+                  style="-fx-font-family: monospace; -fx-font-size: 13px;"/>
+    </center>
+</BorderPane>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.crs.ui.EnrollmentController"
+            style="-fx-padding: 10;">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding: 0 0 10 0;
+                                  -fx-background-color: #f8f9fa; -fx-background-radius: 6; -fx-padding: 10;">
+            <Label text="Enrollment Management" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <VBox spacing="4"><Label text="Student"/>  <ComboBox fx:id="studentCombo" prefWidth="200"/></VBox>
+                <VBox spacing="4"><Label text="Course"/>   <ComboBox fx:id="courseCombo"  prefWidth="220"/></VBox>
+                <VBox spacing="4"><Label text="Semester (e.g. 2024/S1)"/>
+                    <TextField fx:id="semesterField" prefWidth="120"/></VBox>
+                <VBox spacing="4"><Label text="Grade (for grading)"/>
+                    <ComboBox fx:id="gradeCombo" prefWidth="90"/></VBox>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button text="Enroll"       onAction="#handleEnroll"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="Drop Course"  onAction="#handleDrop"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="Assign Grade" onAction="#handleAssignGrade"
+                        style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Label fx:id="statusLabel"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="enrollTable">
+            <columns>
+                <TableColumn fx:id="colEnStudent"  text="Student"  prefWidth="180"/>
+                <TableColumn fx:id="colEnCourse"   text="Course"   prefWidth="120"/>
+                <TableColumn fx:id="colEnSemester" text="Semester" prefWidth="110"/>
+                <TableColumn fx:id="colEnStatus"   text="Status"   prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

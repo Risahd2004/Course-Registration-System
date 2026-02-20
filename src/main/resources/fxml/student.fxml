@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.crs.ui.StudentController"
+            style="-fx-padding: 10;">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 8 0;">
+            <Label text="Manage Students" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="studentTable">
+            <columns>
+                <TableColumn fx:id="colStudentId" text="Student ID" prefWidth="100"/>
+                <TableColumn fx:id="colName"      text="Full Name"  prefWidth="180"/>
+                <TableColumn fx:id="colProgram"   text="Program"    prefWidth="160"/>
+                <TableColumn fx:id="colYear"      text="Year"       prefWidth="50"/>
+                <TableColumn fx:id="colEmail"     text="Email"      prefWidth="180"/>
+                <TableColumn fx:id="colContact"   text="Contact"    prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="6" style="-fx-padding: 10; -fx-background-color: #f8f9fa; -fx-background-radius: 6;">
+            <HBox spacing="8">
+                <VBox spacing="4"><Label text="Username"/>    <TextField fx:id="usernameField"  prefWidth="110"/></VBox>
+                <VBox spacing="4"><Label text="Password"/>    <PasswordField fx:id="passwordField" prefWidth="110"/></VBox>
+                <VBox spacing="4"><Label text="Full Name"/>   <TextField fx:id="fullNameField"  prefWidth="150"/></VBox>
+                <VBox spacing="4"><Label text="Email"/>       <TextField fx:id="emailField"     prefWidth="160"/></VBox>
+            </HBox>
+            <HBox spacing="8">
+                <VBox spacing="4"><Label text="Student ID"/>  <TextField fx:id="studentIdField" prefWidth="100"/></VBox>
+                <VBox spacing="4"><Label text="Program"/>     <TextField fx:id="programField"   prefWidth="150"/></VBox>
+                <VBox spacing="4"><Label text="Year"/>        <TextField fx:id="yearField"      prefWidth="50"/></VBox>
+                <VBox spacing="4"><Label text="Contact"/>     <TextField fx:id="contactField"   prefWidth="120"/></VBox>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Add"    onAction="#handleAdd"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="Update" onAction="#handleUpdate"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius:4;"/>
+                <Button text="Delete" onAction="#handleDelete"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius:4;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
